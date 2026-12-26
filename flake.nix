@@ -1,5 +1,5 @@
 {
-  description = "Advanced GNOME notification capabilities";
+  description = "Precisely configure GNOME notifications via single lightweight extension";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -92,7 +92,7 @@
 
             meta = {
               description = "Advanced GNOME notification configurator extension";
-              homepage = "https://github.com/MasterZack69/gnome-notification-configurator";
+              homepage = "https://github.com/ExposedCat/gnome-notification-configurator";
               license = lib.licenses.gpl3Plus;
               platforms = lib.platforms.linux;
             };

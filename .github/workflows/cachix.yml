@@ -1,0 +1,54 @@
+name: Cachix
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cachix-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and push (${{ matrix.system }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: x86_64-linux
+            runner: ubuntu-24.04
+          - system: aarch64-linux
+            runner: ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+
+      - name: Configure Cachix
+        uses: cachix/cachix-action@v18
+        with:
+          name: gnome-notification-configurator
+          skipPush: true
+
+      - name: Build default package
+        id: build
+        run: |
+          out=$(nix build .#default --no-link --print-out-paths)
+          echo "out=$out" >> "$GITHUB_OUTPUT"
+
+      - name: Push and pin runtime closure
+        env:
+          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          OUT: ${{ steps.build.outputs.out }}
+        run: |
+          cachix push gnome-notification-configurator "$OUT"
+          cachix pin gnome-notification-configurator "gnome-notification-configurator-${{ matrix.system }}" "$OUT" --keep-revisions 10
