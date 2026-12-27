@@ -36,7 +36,7 @@ jobs:
       - name: Configure Cachix
         uses: cachix/cachix-action@v18
         with:
-          name: gnome-notification-configurator
+          name: exposedcat
           skipPush: true
 
       - name: Build default package
@@ -50,5 +50,5 @@ jobs:
           CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
           OUT: ${{ steps.build.outputs.out }}
         run: |
-          cachix push gnome-notification-configurator "$OUT"
-          cachix pin gnome-notification-configurator "gnome-notification-configurator-${{ matrix.system }}" "$OUT" --keep-revisions 10
+          cachix push exposedcat "$OUT"
+          cachix pin exposedcat "gnome-notification-configurator-${{ matrix.system }}" "$OUT" --keep-revisions 10

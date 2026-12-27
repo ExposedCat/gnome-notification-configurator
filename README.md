@@ -124,9 +124,9 @@ Leave `inputs.nixpkgs.follows` unset if pulling prebuilt outputs from the binary
 
 ```nix
 nix.settings = {
-  extra-substituters = [ "https://gnome-notification-configurator.cachix.org" ];
+  extra-substituters = [ "https://exposedcat.cachix.org" ];
   extra-trusted-public-keys = [
-    "gnome-notification-configurator.cachix.org-1:EsdKytq6FYsAKa2krmda4i77b/cyMy4ecK7PrOX710Y="
+    "exposedcat.cachix.org-1:3NaZyBRSHkQc3cpTSXYFUbdoItvC/vu/oe9Unwqub0s="
   ];
 };
 ```
