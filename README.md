@@ -105,6 +105,32 @@ website, you can install it manually:
 
    Or use Extensions Manager app to enable "Notification Configurator".
 
+### Declarative Installation on NixOS
+
+A flake is provided by [Zack](https://github.com/MasterZack69/) with binary cache stored on cachix, do get in touch with if you have any issues. Note: Versions before 2.11.3 are not available for declarative installation. 
+
+```nix
+# Latest commit on main
+inputs.gnome-notification-configurator.url = "github:ExposedCat/gnome-notification-configurator";
+
+# Or a specific release 
+inputs.gnome-notification-configurator.url = "github:ExposedCat/gnome-notification-configurator/v2.11.3";
+
+# environment.systemPackages or home.packages
+inputs.gnome-notification-configurator.packages.${pkgs.stdenv.hostPlatform.system}.default
+```
+
+Leave `inputs.nixpkgs.follows` unset if pulling prebuilt outputs from the binary cache:
+
+```nix
+nix.settings = {
+  extra-substituters = [ "https://exposedcat.cachix.org" ];
+  extra-trusted-public-keys = [
+    "exposedcat.cachix.org-1:3NaZyBRSHkQc3cpTSXYFUbdoItvC/vu/oe9Unwqub0s="
+  ];
+};
+```
+
 ## Development
 
 ### Development Workflow
